@@ -1,4 +1,4 @@
-# Kill any process listening on port 5001 and start the app
+# Kill any process listening on port 5001 and start the backend app
 $port = 5001
 try {
   $conn = Get-NetTCPConnection -LocalPort $port -ErrorAction SilentlyContinue
@@ -17,6 +17,6 @@ try {
   if ($proc) { $proc | Stop-Process -Force }
 }
 
-Write-Output "Starting server: node app.js"
-Start-Process -FilePath node -ArgumentList 'app.js' -NoNewWindow
+Write-Output "Starting server: node backend/app.js"
+Start-Process -FilePath node -ArgumentList 'backend/app.js' -NoNewWindow
 Write-Output "Server start command issued (check terminal)."

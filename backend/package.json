@@ -1,0 +1,40 @@
+{
+  "name": "plantscan-backend",
+  "version": "1.0.0",
+  "description": "Backend API server for PlantScan",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "npx nodemon --watch . --ext js --exec \"node app.js\"",
+    "restart": "npx kill-port 5001 && node app.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@aws-sdk/client-cognito-identity": "^3.893.0",
+    "@google/generative-ai": "^0.17.2",
+    "axios": "^1.13.6",
+    "bcryptjs": "^3.0.2",
+    "connect-mongo": "^6.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^4.19.2",
+    "express-rate-limit": "^6.11.2",
+    "express-session": "^1.18.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.19.1",
+    "multer": "^2.0.2",
+    "nodemailer": "^8.0.1",
+    "passport": "^0.6.0",
+    "passport-google-oauth20": "^2.0.0",
+    "passport-local": "^1.0.0",
+    "pdfkit": "^0.15.0",
+    "plant-analysis-tool": "file:..",
+    "resend": "^6.9.3"
+  },
+  "devDependencies": {
+    "kill-port": "^2.0.1",
+    "nodemon": "^3.1.11"
+  }
+}

@@ -5,7 +5,9 @@ const passport = require('passport');
 const rateLimit = require('express-rate-limit');
 const User = require('../models/User');
 const path = require('path');
-const axios = require("axios");
+const axios = require('axios');
+
+const FRONTEND_DIR = path.join(__dirname, '..', '..', 'frontend');
 
 // Rate limiter
 const authLimiter = rateLimit({
@@ -26,7 +28,6 @@ async function sendOTP(email, otp) {
 
 // Signup
 router.post('/signup', authLimiter, async (req, res) => {
-
   const { name, email, password, confirmPassword } = req.body;
 
   if (!name || !email || !password || !confirmPassword)
@@ -40,7 +41,6 @@ router.post('/signup', authLimiter, async (req, res) => {
     return res.status(400).json({ error: 'Passwords do not match.' });
 
   try {
-
     const existing = await User.findOne({ email: email.toLowerCase() });
 
     if (existing)
@@ -58,21 +58,15 @@ router.post('/signup', authLimiter, async (req, res) => {
       success: true,
       user: { name: user.name, email: user.email }
     });
-
   } catch (err) {
-
     console.error(err);
     res.status(500).json({ error: 'Server error' });
-
   }
-
 });
 
 // Login
 router.post('/login', authLimiter, (req, res, next) => {
-
   passport.authenticate('local', (err, user, info) => {
-
     if (err)
       return res.status(500).json({ error: err.message });
 
@@ -80,7 +74,6 @@ router.post('/login', authLimiter, (req, res, next) => {
       return res.status(401).json({ error: info?.message || 'Invalid credentials' });
 
     req.logIn(user, (err) => {
-
       if (err)
         return res.status(500).json({ error: 'Login failed' });
 
@@ -88,23 +81,16 @@ router.post('/login', authLimiter, (req, res, next) => {
         success: true,
         user: { name: user.name, email: user.email }
       });
-
     });
-
   })(req, res, next);
-
 });
 
 // Logout
 router.get('/logout', (req, res, next) => {
-
   req.logout(function(err) {
     if (err) return next(err);
-
     req.session.destroy(() => res.redirect('/'));
-
   });
-
 });
 
 // Google OAuth
@@ -118,24 +104,22 @@ router.get('/auth/google/callback',
 // Serve pages
 router.get('/forgot', (req, res) => {
   if (req.user) return res.redirect('/');
-  res.sendFile(path.join(__dirname, '..', 'public', 'forgot.html'));
+  res.sendFile(path.join(FRONTEND_DIR, 'forgot.html'));
 });
 
 router.get('/reset', (req, res) => {
   if (req.user) return res.redirect('/');
-  res.sendFile(path.join(__dirname, '..', 'public', 'reset.html'));
+  res.sendFile(path.join(FRONTEND_DIR, 'reset.html'));
 });
 
 // Send OTP
 router.post('/forgot', authLimiter, async (req, res) => {
-
   const { email } = req.body || {};
 
   if (!email)
     return res.status(400).json({ error: 'Email is required' });
 
   try {
-
     const user = await User.findOne({ email: email.toLowerCase() });
 
     if (!user) {
@@ -157,19 +141,14 @@ router.post('/forgot', authLimiter, async (req, res) => {
     await sendOTP(user.email, otp);
 
     res.json({ success: true, message: 'If that email exists we sent an OTP.' });
-
   } catch (err) {
-
     console.error('Forgot password error:', err);
     res.status(500).json({ error: 'Server error' });
-
   }
-
 });
 
 // Verify OTP and reset password
 router.post('/reset', authLimiter, async (req, res) => {
-
   const { email, otp, password, confirmPassword } = req.body || {};
 
   if (!email || !otp || !password || !confirmPassword)
@@ -179,7 +158,6 @@ router.post('/reset', authLimiter, async (req, res) => {
     return res.status(400).json({ error: 'Passwords do not match.' });
 
   try {
-
     const user = await User.findOne({ email: email.toLowerCase() });
 
     if (!user || !user.resetOtp || !user.resetOtpExpires)
@@ -202,37 +180,31 @@ router.post('/reset', authLimiter, async (req, res) => {
     await user.save();
 
     res.json({ success: true, message: 'Password reset successful.' });
-
   } catch (err) {
-
     console.error('Reset password error:', err);
     res.status(500).json({ error: 'Server error' });
-
   }
-
 });
 
 // Current user
 router.get('/api/user', (req, res) => {
-
   if (req.user)
     return res.json({
       user: { name: req.user.name, email: req.user.email }
     });
 
   res.json({ user: null });
-
 });
 
 // Serve login/signup pages
 router.get('/login', (req, res) => {
   if (req.user) return res.redirect('/');
-  res.sendFile(path.join(__dirname, '..', 'public', 'login.html'));
+  res.sendFile(path.join(FRONTEND_DIR, 'login.html'));
 });
 
 router.get('/signup', (req, res) => {
   if (req.user) return res.redirect('/');
-  res.sendFile(path.join(__dirname, '..', 'public', 'signup.html'));
+  res.sendFile(path.join(FRONTEND_DIR, 'signup.html'));
 });
 
 module.exports = router;
