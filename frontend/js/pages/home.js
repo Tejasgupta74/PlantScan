@@ -41,7 +41,21 @@ export function renderHomePage(rootContainer) {
   const uploadSection = document.createElement('section');
   uploadSection.className = 'upload-section';
   uploadSection.innerHTML = `
-    <h2>Upload & Analyze</h2>
+    <div class="upload-header">
+      <h2>Upload & Analyze</h2>
+      <div class="language-field">
+        <label for="reportLanguage"><i class="fas fa-globe"></i> Report Language</label>
+        <select id="reportLanguage" name="language" form="uploadForm" aria-label="Report Language">
+          <option value="en" selected>English</option>
+          <option value="hi">Hindi (हिन्दी)</option>
+          <option value="pa">Punjabi (ਪੰਜਾਬੀ)</option>
+          <option value="es">Spanish (Español)</option>
+          <option value="fr">French (Français)</option>
+          <option value="de">German (Deutsch)</option>
+          <option value="ta">Tamil (தமிழ்)</option>
+        </select>
+      </div>
+    </div>
     <form id="uploadForm" enctype="multipart/form-data">
       <div class="upload-card" id="dropArea">
         <i class="fas fa-cloud-upload-alt upload-icon"></i>
@@ -101,9 +115,11 @@ function attachHomeEventListeners(container) {
   const dropArea = container.querySelector('#dropArea');
   const heroVisual = container.querySelector('#heroVisual');
   const heroAnalyzeBtn = container.querySelector('#heroAnalyzeBtn');
+  const languageSelect = container.querySelector('#reportLanguage');
 
   let analysisResult = '';
   let analysisImage = '';
+  let analysisLanguage = 'en';
 
   function handleImageUpload(file) {
     const reader = new FileReader();
@@ -167,6 +183,8 @@ function attachHomeEventListeners(container) {
     }
 
     const formData = new FormData(e.target);
+    const selectedLang = languageSelect ? languageSelect.value : 'en';
+    formData.set('language', selectedLang);
     loadingDiv.style.display = 'block';
     resultDiv.style.display = 'none';
     resultDiv.innerHTML = '';
@@ -177,6 +195,7 @@ function attachHomeEventListeners(container) {
       if (data && data.result) {
         analysisResult = (data.result || '').replace(/\*/g, '');
         analysisImage = data.image;
+        analysisLanguage = data.language || selectedLang;
         resultDiv.innerHTML = '<h3>Analysis Result</h3><p>' + analysisResult.replace(/\n/g, '<br>') + '</p>';
         resultDiv.style.display = 'block';
         downloadButton.style.display = 'inline-block';
@@ -214,7 +233,7 @@ function attachHomeEventListeners(container) {
     try {
       downloadButton.disabled = true;
       downloadButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating PDF...';
-      const response = await downloadReport(analysisResult, analysisImage);
+      const response = await downloadReport(analysisResult, analysisImage, analysisLanguage);
       if (response.ok) {
         const arrayBuffer = await response.arrayBuffer();
         if (arrayBuffer && arrayBuffer.byteLength > 0) {

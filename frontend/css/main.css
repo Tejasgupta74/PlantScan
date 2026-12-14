@@ -219,6 +219,59 @@ h2 {
   box-shadow: 0 12px 30px rgba(15, 23, 42, 0.1);
 }
 
+.upload-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+
+.upload-header h2 {
+  margin-bottom: 0;
+}
+
+/* LANGUAGE SELECTOR */
+.language-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.language-field label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-600);
+  white-space: nowrap;
+}
+
+.language-field label i {
+  color: var(--green-600);
+}
+
+.language-field select {
+  min-width: 190px;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-900);
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.language-field select:focus {
+  border-color: var(--green-600);
+  box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.14);
+}
+
 /* BUTTONS */
 button {
   padding: 12px 24px;

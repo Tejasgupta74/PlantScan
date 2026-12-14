@@ -72,12 +72,12 @@ export async function analyzeImage(formData) {
   return { ok: res.ok, status: res.status, data };
 }
 
-export async function downloadReport(result, image) {
+export async function downloadReport(result, image, language = 'en') {
   const res = await fetch('/download', {
     method: 'POST',
     credentials: 'same-origin',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ result, image }),
+    body: JSON.stringify({ result, image, language }),
   });
   return res;
 }

@@ -49,7 +49,7 @@ PlantScan/
 
 ## Technology Stack
 
-- **Backend:** Node.js, Express.js, MongoDB (Mongoose), Passport.js, Multer, PDFKit, Google Generative AI SDK, Nodemailer / Resend.
+- **Backend:** Node.js, Express.js, MongoDB (Mongoose), Passport.js, Multer, PDFKit, Google Generative AI SDK.
 - **Frontend:** Vanilla JavaScript (ES Modules, DOM APIs), CSS3, HTML5 semantic shells, FontAwesome.
 
 ## Getting Started
