@@ -39,6 +39,7 @@ export function renderHomePage(rootContainer) {
 
   // --- Upload Section ---
   const uploadSection = document.createElement('section');
+  uploadSection.id = 'uploadSection';
   uploadSection.className = 'upload-section';
   uploadSection.innerHTML = `
     <div class="upload-header">
@@ -74,6 +75,7 @@ export function renderHomePage(rootContainer) {
 
   // --- How It Works Section ---
   const howWorks = document.createElement('section');
+  howWorks.id = 'howWorks';
   howWorks.className = 'how-works';
   howWorks.innerHTML = `
     <h2>How It Works</h2>
@@ -98,6 +100,41 @@ export function renderHomePage(rootContainer) {
     </div>
   `;
   container.appendChild(whySection);
+
+  // --- Footer Section ---
+  const footer = document.createElement('footer');
+  footer.className = 'site-footer';
+  footer.innerHTML = `
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><i class="fas fa-leaf"></i> PlantScan</div>
+        <p class="footer-desc">Identify plant species, inspect foliage health, and export structured care reports in 7 languages.</p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="#uploadSection">Analyze Plant</a></li>
+          <li><a href="#howWorks">How It Works</a></li>
+          <li><a href="/login">Login</a></li>
+          <li><a href="/signup">Sign Up</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Report Capabilities</h3>
+        <ul class="footer-list">
+          <li>English, Hindi, Punjabi &amp; Tamil</li>
+          <li>Spanish, French &amp; German</li>
+          <li>8-Section Care Breakdown</li>
+          <li>Downloadable A4 PDF Reports</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; ${new Date().getFullYear()} PlantScan. All rights reserved.</span>
+      <a href="#" class="footer-top-link" id="backToTopLink"><i class="fas fa-arrow-up"></i> Back to top</a>
+    </div>
+  `;
+  container.appendChild(footer);
 
   rootContainer.appendChild(container);
 
@@ -266,6 +303,14 @@ function attachHomeEventListeners(container) {
     heroAnalyzeBtn.addEventListener('click', (e) => {
       e.preventDefault();
       imageInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  }
+
+  const backToTopLink = container.querySelector('#backToTopLink');
+  if (backToTopLink) {
+    backToTopLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }
 }

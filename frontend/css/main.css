@@ -19,6 +19,7 @@
 
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  font-size: 14px;
   background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
   color: var(--text-900);
   line-height: 1.6;
@@ -50,14 +51,14 @@ body {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 24px;
+  font-size: 20px;
   font-weight: 800;
   color: var(--green-600);
   text-decoration: none;
 }
 
 .navbar .brand i {
-  font-size: 28px;
+  font-size: 22px;
 }
 
 .nav-actions {
@@ -70,6 +71,7 @@ body {
 .nav-actions .username {
   padding: 8px 16px;
   border-radius: 8px;
+  font-size: 14px;
   font-weight: 600;
   text-decoration: none;
   color: var(--text-900);
@@ -116,7 +118,7 @@ body {
 }
 
 h1 {
-  font-size: 54px;
+  font-size: 42px;
   font-weight: 800;
   line-height: 1.2;
   margin-bottom: 16px;
@@ -124,7 +126,7 @@ h1 {
 }
 
 .description {
-  font-size: 18px;
+  font-size: 16px;
   color: var(--text-600);
   margin-bottom: 28px;
   line-height: 1.7;
@@ -134,12 +136,12 @@ h1 {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 14px 28px;
+  padding: 12px 24px;
   background: linear-gradient(135deg, var(--green-600) 0%, #229954 100%);
   color: #fff;
   border: none;
   border-radius: 10px;
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
   box-shadow: 0 12px 32px rgba(39, 174, 96, 0.18);
@@ -165,7 +167,7 @@ h1 {
 }
 
 h2 {
-  font-size: 28px;
+  font-size: 23px;
   font-weight: 800;
   margin-bottom: 32px;
   color: var(--text-900);
@@ -195,14 +197,14 @@ h2 {
 }
 
 .upload-text {
-  font-size: 20px;
+  font-size: 17px;
   font-weight: 700;
   color: var(--text-900);
   margin-bottom: 8px;
 }
 
 .upload-hint {
-  font-size: 14px;
+  font-size: 13px;
   color: var(--text-600);
 }
 
@@ -243,7 +245,7 @@ h2 {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--text-600);
   white-space: nowrap;
@@ -254,9 +256,9 @@ h2 {
 }
 
 .language-field select {
-  min-width: 190px;
-  padding: 10px 12px;
-  font-size: 14px;
+  min-width: 180px;
+  padding: 9px 12px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--text-900);
   background: var(--surface);
@@ -274,8 +276,8 @@ h2 {
 
 /* BUTTONS */
 button {
-  padding: 12px 24px;
-  font-size: 16px;
+  padding: 11px 22px;
+  font-size: 14px;
   font-weight: 700;
   border: none;
   border-radius: 10px;
@@ -335,7 +337,7 @@ button {
 }
 
 #result h3 {
-  font-size: 20px;
+  font-size: 17px;
   margin-bottom: 12px;
   color: var(--green-600);
 }
@@ -343,7 +345,7 @@ button {
 #result p {
   color: var(--text-600);
   line-height: 1.7;
-  font-size: 15px;
+  font-size: 14px;
 }
 
 /* FEATURES */
@@ -371,15 +373,15 @@ button {
 }
 
 .card h3 {
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 700;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
   color: var(--text-900);
 }
 
 .card p {
   color: var(--text-600);
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.6;
 }
 
@@ -428,16 +430,102 @@ button {
 }
 
 .step h3 {
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 700;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
   color: var(--text-900);
 }
 
 .step p {
   color: var(--text-600);
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.6;
+}
+
+/* FOOTER */
+.site-footer {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 40px 48px 28px;
+  margin-bottom: 24px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 32px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--border);
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--green-600);
+  margin-bottom: 12px;
+}
+
+.footer-desc {
+  color: var(--text-600);
+  font-size: 13px;
+  line-height: 1.6;
+  max-width: 340px;
+}
+
+.site-footer h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-900);
+  margin-bottom: 12px;
+}
+
+.footer-links,
+.footer-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-links a,
+.footer-list li {
+  font-size: 13px;
+  color: var(--text-600);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.footer-links a:hover {
+  color: var(--green-600);
+}
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 20px;
+  font-size: 12px;
+  color: var(--text-600);
+}
+
+.footer-top-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--green-600);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.footer-top-link:hover {
+  text-decoration: underline;
 }
 
 /* RESPONSIVE */
@@ -464,17 +552,17 @@ button {
     padding: 20px 0;
   }
   h1 {
-    font-size: 36px;
+    font-size: 30px;
   }
   .description {
-    font-size: 16px;
+    font-size: 14px;
     margin-bottom: 20px;
   }
   .upload-section {
     padding: 28px;
   }
   h2 {
-    font-size: 22px;
+    font-size: 19px;
     margin-bottom: 20px;
   }
   .upload-card {
@@ -489,6 +577,13 @@ button {
   .steps-grid {
     grid-template-columns: 1fr;
   }
+  .site-footer {
+    padding: 28px;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
 }
 
 @media (max-width: 480px) {
@@ -499,11 +594,11 @@ button {
     padding-top: 70px;
   }
   h1 {
-    font-size: 28px;
+    font-size: 24px;
     margin-bottom: 12px;
   }
   .description {
-    font-size: 14px;
+    font-size: 13px;
   }
   .upload-section {
     padding: 20px;
@@ -515,10 +610,10 @@ button {
     font-size: 48px;
   }
   h2 {
-    font-size: 20px;
+    font-size: 18px;
   }
   button {
-    font-size: 14px;
+    font-size: 13px;
     padding: 10px 16px;
   }
 }
