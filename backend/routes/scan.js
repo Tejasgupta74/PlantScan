@@ -120,13 +120,15 @@ function resolveLanguage(code) {
   return LANGUAGES[key] ? { code: key, ...LANGUAGES[key] } : { code: 'en', ...LANGUAGES.en };
 }
 
-/** Build a structured prompt requesting detailed botanical sections in the target language. */
+/** Build a structured prompt that checks plant authenticity and writes a report in the target language. */
 function buildAnalysisPrompt(languageName) {
   return [
-    `Analyze this plant image and write a comprehensive, well-structured botanical report in ${languageName}.`,
+    `Inspect this image carefully and write a clear, structured report in ${languageName}.`,
     'Use plain text only (no markdown symbols like *, #, or backticks).',
-    'Include all 8 numbered sections below with translated section titles and 2 to 4 detailed, practical sentences per section:',
-    '1. Plant Identification (Common name, scientific name, botanical family, and native origin)',
+    'First, determine whether the subject is a REAL LIVING PLANT, a FAKE / ARTIFICIAL PLANT (plastic, silk, fabric, paper, foam, resin, dried/preserved, toy/model, or digital illustration), or NOT A PLANT.',
+    '',
+    'If it is a REAL LIVING PLANT, include all 8 numbered sections below with translated section titles and 2 to 4 detailed, practical sentences per section:',
+    '1. Authenticity & Plant Identification (Explicitly confirm it is a real living plant with visual cues, plus common name, scientific name, botanical family, and native origin)',
     '2. Visual Health & Symptom Assessment (Overall vigor, leaf/stem/flower condition, and signs of stress or disease)',
     '3. Light & Temperature Requirements (Ideal sunlight exposure, daily hours, temperature, and humidity)',
     '4. Watering & Soil Guidelines (Watering frequency, soil moisture check, ideal soil mix, pH, and drainage)',
@@ -134,6 +136,15 @@ function buildAnalysisPrompt(languageName) {
     '6. Pests, Diseases & Prevention (Likely pests or infections, early warning signs, and preventive care)',
     '7. Safety & Toxicity (Whether toxic or safe for pets and humans)',
     '8. 7-Day Action Checklist (Immediate practical steps the owner should take this week)',
+    '',
+    'If it is a FAKE / ARTIFICIAL PLANT, do NOT recommend watering, soil, or fertilizer. Instead write 5 numbered sections with translated section titles:',
+    '1. Authenticity Detection (Explicitly state this is a fake/artificial plant and list the visual clues such as plastic seams, uniform synthetic sheen, fabric edges, glued foam/stones, or unnatural symmetry)',
+    '2. Modeled Plant Species (Identify which real plant species it is designed to imitate, if recognizable)',
+    '3. Material & Placement Assessment (Likely material such as plastic, silk, or resin, and whether indoor/outdoor UV exposure could fade it)',
+    '4. Cleaning & Maintenance Tips (How to dust, wash safely, reshape stems, and protect color without water damage)',
+    '5. Real-Plant Care Note (Briefly note what care the real living species would need if the owner wants a live plant instead)',
+    '',
+    'If the image does NOT show any real or artificial plant, clearly state in section "1. Subject Detection" that no plant was detected, briefly describe what is in the image, and ask the user to upload a clear photo of a plant.',
   ].join('\n');
 }
 
@@ -207,7 +218,7 @@ router.post('/analyze', ensureAuthenticated, upload.single('image'), async (req,
       throw lastError;
     }
 
-    const cleanPlantInfo = (plantInfo || '').replace(/\*/g, '');
+    const cleanPlantInfo = (plantInfo || '').replace(/[\*`]/g, '').replace(/^#+\s*/gm, '');
     res.json({
       result: cleanPlantInfo,
       image: `data:${req.file.mimetype};base64,${imageData}`,
